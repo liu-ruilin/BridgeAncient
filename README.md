@@ -50,18 +50,18 @@ Curated from public-domain historical chronicles in the *Twenty-Four Histories*,
 
 ## 📝 Data Example
 
-Below is a representative 8-variant group for **Quantifier Scope** (holding the two referents and predicate constant while varying scope and wording):
+The **Quantifier Scope** group `BA-D01-0045-P01` in [the test split](data/test/variants.jsonl) varies semantic state and wording while keeping the referents and predicate fixed. The table shows the suffix of each `variant_id`.
 
 | Variant | Register | Semantic State | Surface Form | Text |
 | :--- | :---: | :---: | :---: | :--- |
-| `C0` | Ancient | $s_0$ (Non-universal) | Original | 必、唐卿非皆通篆籀。 |
-| `C1` | Ancient | $s_1$ (Universal) | Original | 必、唐卿皆通篆籀。 |
-| `C0p` | Ancient | $s_0$ (Non-universal) | Paraphrase | 必、唐卿不尽通篆籀。 |
-| `C1p` | Ancient | $s_1$ (Universal) | Paraphrase | 必、唐卿俱通篆籀。 |
-| `M0` | Modern | $s_0$ (Non-universal) | Original | 邵必和苏唐卿并非都精通篆籀。 |
-| `M1` | Modern | $s_1$ (Universal) | Original | 邵必和苏唐卿全部精通篆籀。 |
-| `M0p` | Modern | $s_0$ (Non-universal) | Paraphrase | 邵必和苏唐卿并不全都精通篆籀。 |
-| `M1p` | Modern | $s_1$ (Universal) | Paraphrase | 邵必和苏唐卿均精通篆籀。 |
+| `C0A` | Ancient | $s_0$ (Non-universal) | Original | 必、唐卿非皆通篆籀。 |
+| `C1A` | Ancient | $s_1$ (Universal) | Original | 必、唐卿皆通篆籀。 |
+| `C0B` | Ancient | $s_0$ (Non-universal) | Paraphrase | 必、唐卿之中，有不通篆籀者。 |
+| `C1B` | Ancient | $s_1$ (Universal) | Paraphrase | 必、唐卿之中，未有不通篆籀者。 |
+| `M0A` | Modern | $s_0$ (Non-universal) | Original | 邵必和苏唐卿并非都精通篆籀。 |
+| `M1A` | Modern | $s_1$ (Universal) | Original | 邵必和苏唐卿全部精通篆籀。 |
+| `M0B` | Modern | $s_0$ (Non-universal) | Paraphrase | 邵必和苏唐卿中，有不精通篆籀的。 |
+| `M1B` | Modern | $s_1$ (Universal) | Paraphrase | 邵必和苏唐卿中，没有不精通篆籀的。 |
 
 * **Unified Readout Question:** 就题中所指的对象而言，所述情况的覆盖范围如何？
 * **Binary Options (`A0` order):** `A` ($s_0$): 有对象不符合所述情况 | `B` ($s_1$): 适用于全部对象
@@ -90,8 +90,25 @@ The deduplicated and leakage-filtered ancient–modern Chinese parallel corpus u
 
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97%20Hugging%20Face-SAE--TrainAncient-yellow)](https://huggingface.co/datasets/Myra8311/SAE-TrainAncient)
 
+For SAE training, download the `SAE-T/` directory from Hugging Face and place it at the repository root.
+
 ### 2. BridgeAncient Benchmark (GitHub)
 
-The validated **BridgeAncient** splits (`Discovery`, `Development`, and `Test`) are provided directly in this repository.
+[`data/`](data/) contains the `discovery`, `dev`, and `test` splits. Each split includes three JSONL files.
+
+- `records.jsonl` contains sentence groups and their linguistic phenomena.
+- `variants.jsonl` contains the ancient and modern sentences, their semantic states, and focal evidence spans.
+- `readouts.jsonl` contains the evaluation questions and answer choices.
+
+Join readouts to variants on `variant_id`. The `A0` suffix in `readout_id` maps `state` 0 to option A and `state` 1 to option B. The `A1` suffix reverses that order.
 
 > *Note:* Because counterfactual variants intentionally modify propositional or discourse states for diagnostic control, modified sentences serve solely as linguistic test items rather than authoritative historical records or translations.
+
+### 3. Code
+
+- [`Feature Analysis/`](Feature%20Analysis/) contains the metrics for SAE feature sensitivity and cross-era alignment. From `Feature Intervention/`, run `python -m feature_analysis.observational_l14` with `prepare`, then `extract --model` for each Qwen model, then `metrics`.
+- [`Feature Intervention/`](Feature%20Intervention/) contains corpus preparation, SAE training, feature localization, and causal intervention evaluation. With local model and SAE checkpoints and a completed Discovery feature selection for both Qwen models, run the test evaluation from the repository root. Replace the two IDs with your completed selection ID and a new run ID.
+
+```bash
+bash "Feature Intervention/run_test.sh" data discovery_selection_id new_run_id
+```
