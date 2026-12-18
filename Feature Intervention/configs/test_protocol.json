@@ -1,0 +1,26 @@
+{
+  "name": "test",
+  "models": [
+    "Qwen3-8B",
+    "Qwen3-8B-Base"
+  ],
+  "layer": 14,
+  "seed": 42,
+  "feature_budget": 32,
+  "primary_metrics": [
+    "logit_difference_recovery_R",
+    "answer_order_averaged_donor_accuracy"
+  ],
+  "conditions": [
+    "K32_S0_H",
+    "K32_S0_L",
+    "K32_S1_H",
+    "K32_S1_L",
+    "within_K32_S1_L",
+    "random0_S1_L",
+    "random1_S1_L",
+    "random2_S1_L",
+    "dense_S1_L",
+    "all_sae_S1_L"
+  ]
+}

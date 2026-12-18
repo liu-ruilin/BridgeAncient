@@ -1,0 +1,22 @@
+{
+  "negation_scope": {
+    "code": "C1",
+    "label": "否定范围"
+  },
+  "quantification": {
+    "code": "C2",
+    "label": "量词作用域"
+  },
+  "temporal_aspect": {
+    "code": "C3",
+    "label": "时间与体貌"
+  },
+  "causal_conditional": {
+    "code": "C4",
+    "label": "因果与条件"
+  },
+  "adversative_concessive": {
+    "code": "C5",
+    "label": "转折与让步"
+  }
+}

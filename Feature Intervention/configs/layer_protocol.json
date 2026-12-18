@@ -1,0 +1,20 @@
+{
+  "name": "layer",
+  "layers": [
+    7,
+    27
+  ],
+  "seed": 42,
+  "feature_budget": 32,
+  "conditions": [
+    "K32_S0_L",
+    "K32_S1_H",
+    "K32_S1_L",
+    "within_K32_S1_L",
+    "random0_S1_L",
+    "random1_S1_L",
+    "random2_S1_L",
+    "dense_S1_L",
+    "all_sae_S1_L"
+  ]
+}
