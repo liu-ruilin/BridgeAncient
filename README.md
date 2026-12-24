@@ -20,7 +20,7 @@ Although ancient and modern Chinese share the same writing system, centuries of 
 To address this, BridgeAncient decouples **register**, **semantic state**, and **surface overlap** through a $2 \times 2 \times 2$ factorial counterfactual design paired with a unified modern Chinese binary-choice readout.
 
 <div align="center">
-  <img src="figure/BridgeAncient1.jpg" width="90%" alt="BridgeAncient Overview">
+  <img src="figure/BridgeAncient.jpg" width="90%" alt="BridgeAncient Overview">
   <br>
   <em>Figure 1: Overview of the BridgeAncient benchmark and the three-stage sparse autoencoder intervention framework.</em>
 </div>
