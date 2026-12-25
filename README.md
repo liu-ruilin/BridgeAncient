@@ -11,13 +11,13 @@
 
 ## 📖 Introduction
 
-**BridgeAncient** is a diagnostic benchmark designed to disentangle **cross-temporal semantic sharing** from **surface-form continuity and lexical overlap** between ancient Chinese and modern Chinese.
+**BridgeAncient** is a diagnostic benchmark designed to disentangle **cross-temporal semantic transfer** from **surface-form continuity and lexical overlap** between ancient Chinese and modern Chinese.
 
 Although ancient and modern Chinese share the same writing system, centuries of linguistic evolution have created systematic divergences in lexicon, syntax, and discourse marking. Evaluating cross-temporal semantic representations therefore faces a core challenge:
 1. **Surface-Form Confounding:** Synonymous ancient–modern pairs often share many characters, making it difficult to separate genuine semantic correspondence from lexical overlap or pretraining memorization.
 2. **Causal Verification:** Observing correlated feature activations across eras does not prove that shared internal representations causally drive model predictions.
 
-To address this, BridgeAncient decouples **register**, **semantic state**, and **surface overlap** through a $2 \times 2 \times 2$ factorial counterfactual design paired with a unified modern Chinese binary-choice readout.
+To address this, BridgeAncient decouples **register**, **state**, and **surface form** through a $2 \times 2 \times 2$ factorial counterfactual design paired with overlap-controlled donors and a unified modern Chinese binary-choice readout.
 
 <div align="center">
   <img src="figure/BridgeAncient.jpg" width="90%" alt="BridgeAncient Overview">
@@ -27,20 +27,20 @@ To address this, BridgeAncient decouples **register**, **semantic state**, and *
 
 ## 📂 Dataset Statistics
 
-Curated from public-domain historical chronicles in the *Twenty-Four Histories*, their modern translations, and parallel corpora, **BridgeAncient** comprises **2,014 validated sentence groups** spanning five grammatical and discourse phenomena:
+Curated from public-domain historical chronicles in the *Twenty-Four Histories*, their modern translations, and parallel corpora, **BridgeAncient** comprises **2,014 validated sentence groups** spanning **propositional content** and **discourse relations** across five linguistic phenomena:
 
-| Phenomenon | Linguistic Focus |
-| :--- | :--- |
-| **Negation Scope** | Propositional validity (polarity) and negation expression |
-| **Quantifier Scope** | Universal vs. non-universal quantification, quantifier–negation interaction, and distributive vs. collective readings |
-| **Tense and Aspect** | Event realization, temporal order, past experience, and ongoing states |
-| **Causality & Conditionality** | Hypothetical condition vs. established cause, and explicit causal marking vs. unmarked juxtaposition |
-| **Contrast & Concession** | Explicit contrastive or concessive markers vs. unmarked juxtaposition |
+| Category | Phenomenon | Groups | Linguistic Focus |
+| :--- | :--- | :---: | :--- |
+| **Propositional Content** | **Negation** | 480 | Propositional polarity and negation expression |
+| **Propositional Content** | **Quantification** | 440 | Universal vs. non-universal quantification, quantifier–negation interaction, and distributive vs. collective readings |
+| **Propositional Content** | **Time and Aspect** | 470 | Event realization, temporal order, past experience, and ongoing states |
+| **Discourse Relations** | **Causality and Conditionality** | 332 | Hypothetical conditions vs. established causes, and explicit causal marking vs. unmarked or neutrally linked clauses |
+| **Discourse Relations** | **Contrast and Concession** | 292 | Explicit contrastive or concessive marking vs. bare juxtaposition or additive coordination |
 
 ### 🔀 Data Design & Partitions
 
-* **Factorial Counterfactual Design:** Each group contains **8 Simplified Chinese variants** crossing era (Ancient `C` / Modern `M`), opposing semantic states (`s0` / `s1`), and surface form (Original `o` / Paraphrase `p`), while holding non-focal entities and context constant. Within each group, cross-temporal donors are paired across semantic states (`S0` / `S1`) and high/low focal lexical overlap (`H` / `L`), evaluated via a unified counterbalanced binary-choice question.
-* **Zero-Leakage Splits:** All groups are clustered by **source work, volume, and cognate text** prior to partitioning to ensure zero source-cluster overlap:
+* **Factorial Counterfactual Design:** Each group contains **8 Simplified Chinese variants** crossing era (Ancient `C` / Modern `M`), opposing states (`s0` / `s1`), and surface form (Original `o` / Paraphrase `p`), while holding non-focal entities and context constant. Within each group, cross-temporal donors are paired across same and opposing states (`S0` / `S1`) and high/low focal lexical overlap (`H` / `L`), evaluated via a unified counterbalanced binary-choice question.
+* **Source-Grouped Splits:** All groups are clustered by **source work, volume, and cognate text** prior to partitioning to prevent source-cluster overlap across splits:
 
 | Split | Groups | Role |
 | :--- | :---: | :--- |
@@ -50,9 +50,9 @@ Curated from public-domain historical chronicles in the *Twenty-Four Histories*,
 
 ## 📝 Data Example
 
-The **Quantifier Scope** group `BA-D01-0045-P01` in [the test split](data/test/variants.jsonl) varies semantic state and wording while keeping the referents and predicate fixed. The table shows the suffix of each `variant_id`.
+The **Quantification** group `BA-D01-0045-P01` in [the test split](data/test/variants.jsonl) varies target state and wording while keeping the referents and predicate fixed. The table shows the suffix of each `variant_id`.
 
-| Variant | Register | Semantic State | Surface Form | Text |
+| Variant | Register | State | Surface Form | Text |
 | :--- | :---: | :---: | :---: | :--- |
 | `C0A` | Ancient | $s_0$ (Non-universal) | Original | 必、唐卿非皆通篆籀。 |
 | `C1A` | Ancient | $s_1$ (Universal) | Original | 必、唐卿皆通篆籀。 |
@@ -78,9 +78,9 @@ Alongside BridgeAncient, we introduce a **TopK Sparse Autoencoder (SAE)-guided, 
 
 ### 📈 Key Observations
 
-* **Meaning-Driven Middle-Layer Transfer:** Compact middle-layer sparse subspaces make a measurable causal contribution to bidirectional transfer even under low lexical overlap (`S1-L`), generalizing across base, post-trained, and domain-adapted LLMs.
-* **Phenomenon-Dependent Form Sensitivity:** Surface overlap acts as a phenomenon-dependent modulator—amplifying transfer on Quantifier Scope while leaving Negation Scope largely form-invariant.
-* **Local Operators vs. Inter-Clausal Discourse:** At the tested dual sites, local logical operators (Negation, Quantifier, Tense & Aspect) exhibit consistently stronger cross-temporal transfer than inter-clausal discourse relations (Causality, Contrast).
+* **Meaning-Driven Middle-Layer Transfer:** Compact middle-layer sparse subspaces reliably support bidirectional low-overlap transfer (`S1-L`) comparable to within-era replacement, generalizing across base, post-trained, and domain-specific LLMs.
+* **Phenomenon-Dependent Form Sensitivity:** Surface overlap acts as a phenomenon-dependent modulator—amplifying transfer on Quantification while leaving Negation largely form-invariant.
+* **Propositional Content vs. Discourse Relations:** At the tested dual sites, propositional content (Negation, Quantification, and Time and Aspect) achieves higher mean recovery than discourse relations (Causality and Conditionality, and Contrast and Concession), where causal effects remain weak even under full residual-stream replacement.
 
 ## 🚀 Usage
 
@@ -97,7 +97,7 @@ For SAE training, download the `SAE-T/` directory from Hugging Face and place it
 [`data/`](data/) contains the `discovery`, `dev`, and `test` splits. Each split includes three JSONL files.
 
 - `records.jsonl` contains sentence groups and their linguistic phenomena.
-- `variants.jsonl` contains the ancient and modern sentences, their semantic states, and focal evidence spans.
+- `variants.jsonl` contains the ancient and modern sentences, their states, and focal evidence spans.
 - `readouts.jsonl` contains the evaluation questions and answer choices.
 
 Join readouts to variants on `variant_id`. The `A0` suffix in `readout_id` maps `state` 0 to option A and `state` 1 to option B. The `A1` suffix reverses that order.
@@ -111,4 +111,3 @@ Join readouts to variants on `variant_id`. The `A0` suffix in `readout_id` maps 
 
 ```bash
 bash "Feature Intervention/run_test.sh" data discovery_selection_id new_run_id
-```
