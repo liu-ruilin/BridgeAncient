@@ -11,13 +11,13 @@
 
 ## 📖 Introduction
 
-**BridgeAncient** is a diagnostic benchmark designed to disentangle **cross-temporal semantic transfer** from **surface-form continuity and lexical overlap** between ancient Chinese and modern Chinese.
+**BridgeAncient** is a diagnostic benchmark designed to disentangle cross-temporal semantic transfer from surface-form continuity and lexical overlap between ancient Chinese and modern Chinese.
 
 Although ancient and modern Chinese share the same writing system, centuries of linguistic evolution have created systematic divergences in lexicon, syntax, and discourse marking. Evaluating cross-temporal semantic representations therefore faces a core challenge:
 1. **Surface-Form Confounding:** Synonymous ancient–modern pairs often share many characters, making it difficult to separate genuine semantic correspondence from lexical overlap or pretraining memorization.
 2. **Causal Verification:** Observing correlated feature activations across eras does not prove that shared internal representations causally drive model predictions.
 
-To address this, BridgeAncient decouples **register**, **state**, and **surface form** through a $2 \times 2 \times 2$ factorial counterfactual design paired with overlap-controlled donors and a unified modern Chinese binary-choice readout.
+To address this, BridgeAncient decouples register, state, and surface form through a $2 \times 2 \times 2$ factorial counterfactual design paired with overlap-controlled donors and a unified modern Chinese binary-choice readout.
 
 <div align="center">
   <img src="figure/BridgeAncient.jpg" width="90%" alt="BridgeAncient Overview">
@@ -27,30 +27,30 @@ To address this, BridgeAncient decouples **register**, **state**, and **surface 
 
 ## 📂 Dataset Statistics
 
-Curated from public-domain historical chronicles in the *Twenty-Four Histories*, their modern translations, and parallel corpora, **BridgeAncient** comprises **2,014 validated sentence groups** spanning **propositional content** and **discourse relations** across five linguistic phenomena:
+Curated from public-domain historical chronicles in the *Twenty-Four Histories*, their modern translations, and parallel corpora, BridgeAncient comprises 2,014 validated sentence groups spanning propositional content and discourse relations across five linguistic phenomena:
 
 | Category | Phenomenon | Groups | Linguistic Focus |
 | :--- | :--- | :---: | :--- |
-| **Propositional Content** | **Negation** | 480 | Propositional polarity and negation expression |
-| **Propositional Content** | **Quantification** | 440 | Universal vs. non-universal quantification, quantifier–negation interaction, and distributive vs. collective readings |
-| **Propositional Content** | **Time and Aspect** | 470 | Event realization, temporal order, past experience, and ongoing states |
-| **Discourse Relations** | **Causality and Conditionality** | 332 | Hypothetical conditions vs. established causes, and explicit causal marking vs. unmarked or neutrally linked clauses |
-| **Discourse Relations** | **Contrast and Concession** | 292 | Explicit contrastive or concessive marking vs. bare juxtaposition or additive coordination |
+| Propositional Content | Negation | 480 | Propositional polarity and negation expression |
+| Propositional Content | Quantification | 440 | Universal vs. non-universal quantification, quantifier–negation interaction, and distributive vs. collective readings |
+| Propositional Content | Time and Aspect | 470 | Event realization, temporal order, past experience, and ongoing states |
+| Discourse Relations | Causality and Conditionality | 332 | Hypothetical conditions vs. established causes, and explicit causal marking vs. unmarked or neutrally linked clauses |
+| Discourse Relations | Contrast and Concession | 292 | Explicit contrastive or concessive marking vs. bare juxtaposition or additive coordination |
 
 ### 🔀 Data Design & Partitions
 
-* **Factorial Counterfactual Design:** Each group contains **8 Simplified Chinese variants** crossing era (Ancient `C` / Modern `M`), opposing states (`s0` / `s1`), and surface form (Original `o` / Paraphrase `p`), while holding non-focal entities and context constant. Within each group, cross-temporal donors are paired across same and opposing states (`S0` / `S1`) and high/low focal lexical overlap (`H` / `L`), evaluated via a unified counterbalanced binary-choice question.
-* **Source-Grouped Splits:** All groups are clustered by **source work, volume, and cognate text** prior to partitioning to prevent source-cluster overlap across splits:
+* **Factorial Counterfactual Design:** Each group contains 8 Simplified Chinese variants crossing era (Ancient `C` / Modern `M`), opposing states (`s0` / `s1`), and surface form (Original `o` / Paraphrase `p`), while holding non-focal entities and context constant. Within each group, cross-temporal donors are paired across same and opposing states (`S0` / `S1`) and high/low focal lexical overlap (`H` / `L`), evaluated via a unified counterbalanced binary-choice question.
+* **Source-Grouped Splits:** All groups are clustered by source work, volume, and cognate text prior to partitioning to prevent source-cluster overlap across splits:
 
 | Split | Groups | Role |
 | :--- | :---: | :--- |
-| **Discovery** | 806 | Feature localization and source-era attribution |
-| **Development** | 402 | Readout validation and SAE functional fidelity verification |
-| **Test** | 806 | Cross-temporal causal intervention and model evaluation |
+| Discovery | 806 | Feature localization and source-era attribution |
+| Development | 402 | Readout validation and SAE functional fidelity verification |
+| Test | 806 | Cross-temporal causal intervention and model evaluation |
 
 ## 📝 Data Example
 
-The **Quantification** group `BA-D01-0045-P01` in [the test split](data/test/variants.jsonl) varies target state and wording while keeping the referents and predicate fixed. The table shows the suffix of each `variant_id`.
+The Quantification group `BA-D01-0045-P01` in [the test split](data/test/variants.jsonl) varies target state and wording while keeping the referents and predicate fixed. The table shows the suffix of each `variant_id`.
 
 | Variant | Register | State | Surface Form | Text |
 | :--- | :---: | :---: | :---: | :--- |
@@ -68,7 +68,7 @@ The **Quantification** group `BA-D01-0045-P01` in [the test split](data/test/var
 
 ## 🧠 Interpretability: SAE-Guided Subspace Interchange
 
-Alongside BridgeAncient, we introduce a **TopK Sparse Autoencoder (SAE)-guided, dual-site, residual-preserving subspace interchange** framework. After identifying and freezing Top-$K$ ($K=32$) attributed features in the source era, we interchange only those sparse coordinates at the **focal-end** and **text-end** tokens while preserving unselected coordinates and the recipient reconstruction error.
+Alongside BridgeAncient, we introduce a TopK Sparse Autoencoder (SAE)-guided, dual-site, residual-preserving subspace interchange framework. After identifying and freezing Top-$K$ ($K=32$) attributed features in the source era, we interchange only those sparse coordinates at the focal-end and text-end tokens while preserving unselected coordinates and the recipient reconstruction error.
 
 <div align="center">
   <img src="figure/Figure_4.jpg" width="85%" alt="Cross-Temporal Interchange Cases">
